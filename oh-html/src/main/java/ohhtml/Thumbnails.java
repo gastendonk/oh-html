@@ -34,18 +34,20 @@ public class Thumbnails {
             }
             try {
                 BufferedImage picture = ImageIO.read(file);
-                int width = picture.getWidth();
-                int height = picture.getHeight();
-                if (width > max || height > max) {
-                    int o = html.indexOf("<img src=\"" + dn + "\"");
-                    if (o >= 0) {
-                        int oo = html.indexOf(">", o);
-                        if (oo > o) {
-                            String insert = t
-                                    .replace("{link}", bookLink + dn)
-                                    .replace("{dn}", dn)
-                                    .replace("{attr}", height > width ? "height" : "width");
-                            html = html.substring(0, o) + insert + html.substring(oo + 1);
+                if (picture != null) {
+                    int width = picture.getWidth();
+                    int height = picture.getHeight();
+                    if (width > max || height > max) {
+                        int o = html.indexOf("<img src=\"" + dn + "\"");
+                        if (o >= 0) {
+                            int oo = html.indexOf(">", o);
+                            if (oo > o) {
+                                String insert = t
+                                        .replace("{link}", bookLink + dn)
+                                        .replace("{dn}", dn)
+                                        .replace("{attr}", height > width ? "height" : "width");
+                                html = html.substring(0, o) + insert + html.substring(oo + 1);
+                            }
                         }
                     }
                 }
