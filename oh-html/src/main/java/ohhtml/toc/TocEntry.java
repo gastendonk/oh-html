@@ -1,9 +1,7 @@
 package ohhtml.toc;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
-import java.util.TreeSet;
 
 /**
  * Minerva PageData class
@@ -11,11 +9,14 @@ import java.util.TreeSet;
 public class TocEntry {
     private String id;
     private String title;
-    private final Set<String> labels = new TreeSet<>();
-    private final List<String> helpKeys = new ArrayList<>();
-    private final List<TocEntry> subpages = new ArrayList<>();
-    private final List<String> links = new ArrayList<>();
+    private Set<String> labels;
+    private List<String> helpKeys;
+    private List<TocEntry> subpages;
+    private List<String> links;
 
+    public TocEntry() {
+    }
+    
     public String getId() {
         return id;
     }
@@ -32,16 +33,33 @@ public class TocEntry {
         this.title = title;
     }
 
+     
     public Set<String> getLabels() {
         return labels;
     }
-    
+
+    public void setLabels(Set<String> labels) {
+        this.labels = labels;
+    }
+
     public List<String> getHelpKeys() {
         return helpKeys;
     }
 
+    public void setHelpKeys(List<String> helpKeys) {
+        this.helpKeys = helpKeys;
+    }
+
     public List<TocEntry> getSubpages() {
         return subpages;
+    }
+
+    public void setSubpages(List<TocEntry> subpages) {
+        this.subpages = subpages;
+    }
+
+    public void setLinks(List<String> links) {
+        this.links = links;
     }
 
     /**

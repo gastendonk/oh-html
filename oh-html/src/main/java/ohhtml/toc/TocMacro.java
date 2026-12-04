@@ -3,6 +3,7 @@ package ohhtml.toc;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
+import java.util.TreeSet;
 import java.util.stream.Collectors;
 
 import org.jsoup.Jsoup;
@@ -76,6 +77,10 @@ public class TocMacro {
             TocEntry entry = new TocEntry();
             entry.setTitle(title);
             entry.setId("#t" + ++lfd);
+            entry.setHelpKeys(new ArrayList<>());
+            entry.setLabels(new TreeSet<>());
+            entry.setLinks(new ArrayList<>());
+            entry.setSubpages(new ArrayList<>());
             heading.attr("id", entry.getId().substring("#".length())); // modify HTML
             if (seite != null) {
                 List<String> helpKeys = seite.getHeadingHelpKeys(lang, title);
@@ -142,6 +147,10 @@ public class TocMacro {
                 TocEntry entry = new TocEntry();
                 entry.setId(seite.getId());
                 entry.setTitle(seite.getTitle(lang));
+                entry.setHelpKeys(new ArrayList<>());
+                entry.setLabels(new TreeSet<>());
+                entry.setLinks(new ArrayList<>());
+                entry.setSubpages(new ArrayList<>());
                 entries.add(entry);
                 subpages2TocEntries(seite.getSubpages(lang), entry.getSubpages(), level + 1, maxLevel); // recursive
             }
