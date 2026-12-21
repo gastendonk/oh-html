@@ -61,7 +61,7 @@ public class LocalAnchors {
         
         public void setId(String id) {
             this.id = id;
-            element.attr("id", id);
+//            element.attr("id", id);
         }
     }
 }
