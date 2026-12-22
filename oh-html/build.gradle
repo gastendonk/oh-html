@@ -43,6 +43,10 @@ java {
     withSourcesJar()
 }
 
+test {
+    ignoreFailures = '1' == project.findProperty('ignoreFailures')
+}
+
 publishing {
     publications {
         artifactory(MavenPublication) {
