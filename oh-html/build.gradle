@@ -44,7 +44,7 @@ java {
 }
 
 test {
-    ignoreFailures = '1' == project.findProperty('ignoreFailures')
+    ignoreFailures = 'true' == project.findProperty('ignoreFailures')
 }
 
 publishing {
