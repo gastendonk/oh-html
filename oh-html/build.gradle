@@ -2,6 +2,8 @@ plugins {
     id 'java-library'
     id 'maven-publish'
     id 'eclipse'
+    id 'pmd'
+    id 'com.github.spotbugs' version '6.5.15'
 }
 
 java {
@@ -68,4 +70,12 @@ publishing {
 
 tasks.withType(JavaCompile) {
     options.compilerArgs << '-Xlint:unchecked'
+}
+
+pmd {
+    ignoreFailures = false
+}
+
+spotbugs {
+    ignoreFailures = false
 }
