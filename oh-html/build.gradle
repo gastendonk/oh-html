@@ -79,3 +79,12 @@ pmd {
 spotbugs {
     ignoreFailures = false
 }
+
+tasks.named('spotbugsMain') {
+    reports {
+        xml {
+            required = true
+            outputLocation = layout.buildDirectory.file("reports/spotbugs/main.xml")
+        }
+    }
+}
